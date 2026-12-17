@@ -1,0 +1,257 @@
+:root {
+  color-scheme: dark;
+  --bg: #0f1117;
+  --bg-card: #171a23;
+  --border: #2a2f3d;
+  --text: #e8eaf0;
+  --muted: #9aa3b5;
+  --accent: #ff6b9d;
+  --accent-soft: #ff6b9d22;
+  --ok: #4ade80;
+  --ok-soft: #4ade8022;
+  --warn: #fbbf24;
+  --warn-soft: #fbbf2422;
+  --planned: #94a3b8;
+  --planned-soft: #94a3b822;
+  --radius: 14px;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(60rem 30rem at 80% -10%, #ff6b9d1f, transparent 70%),
+    radial-gradient(50rem 25rem at 0% 110%, #7c3aed1f, transparent 70%),
+    var(--bg);
+}
+
+a {
+  color: inherit;
+}
+
+.page {
+  width: min(100% - 2rem, 56rem);
+  margin: 0 auto;
+  padding: 3rem 0 4rem;
+}
+
+.page-home {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 7vw, 4rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
+.lead {
+  margin: 0;
+  max-width: 38rem;
+  font-size: 1.08rem;
+  color: var(--muted);
+}
+
+.button {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.7rem 1.3rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #1a0b12;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.button:hover,
+.button:focus-visible {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.back-link:hover,
+.back-link:focus-visible {
+  color: var(--text);
+}
+
+.roadmap-header {
+  margin-bottom: 2rem;
+}
+
+.roadmap-header h1 {
+  margin: 0.25rem 0 0.5rem;
+  font-size: clamp(2rem, 6vw, 3rem);
+}
+
+.updated {
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.notice {
+  margin: 0;
+  padding: 1.25rem 1.4rem;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.stages {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.1rem;
+}
+
+.stage {
+  padding: 1.4rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-card);
+}
+
+.stage-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.status {
+  display: inline-block;
+  padding: 0.18rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-planned {
+  color: var(--planned);
+  background: var(--planned-soft);
+}
+
+.status-in_progress {
+  color: var(--warn);
+  background: var(--warn-soft);
+}
+
+.status-done {
+  color: var(--ok);
+  background: var(--ok-soft);
+}
+
+.stage-summary {
+  margin: 0.6rem 0 1rem;
+  color: var(--muted);
+}
+
+.progress {
+  height: 0.55rem;
+  border-radius: 999px;
+  background: #0b0d12;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent), #a78bfa);
+}
+
+.progress-label {
+  margin: 0.45rem 0 1rem;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+}
+
+.item-mark {
+  width: 1.1rem;
+  flex: none;
+  text-align: center;
+  color: var(--muted);
+}
+
+.item-done .item-mark {
+  color: var(--ok);
+}
+
+.item-done span:nth-child(2) {
+  color: var(--muted);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}
