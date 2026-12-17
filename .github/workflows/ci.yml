@@ -3,6 +3,10 @@ name: CI
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
+  # Нужен только как сигнал для доверенного Review gate (workflow_run из main):
+  # сам check на отзывы не перезапускается.
+  pull_request_review:
+    types: [submitted, dismissed]
   push:
     branches: [main]
 
@@ -12,6 +16,7 @@ permissions: {}
 jobs:
   check:
     name: check
+    if: github.event_name != 'pull_request_review'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -35,3 +40,13 @@ jobs:
       - name: Typecheck, lint, test, build
         working-directory: web
         run: npm run check
+
+  review-event:
+    name: review-event
+    # Пустой job-сигнал: его завершение запускает доверенный Review gate из main.
+    if: github.event_name == 'pull_request_review'
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Notify trusted review gate
+        run: echo "Review event received; the trusted review gate runs from main via workflow_run."
