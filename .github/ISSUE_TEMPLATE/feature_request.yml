@@ -1,0 +1,20 @@
+name: Идея
+description: Предложить новую возможность или улучшение
+labels: ["idea"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо за идею! Коротко опишите, что хотелось бы получить.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Что хочется сделать
+      description: Опишите задачу или желание, а не готовое решение.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Как это могло бы выглядеть
+      description: Необязательно. Если есть примеры — покажите.
